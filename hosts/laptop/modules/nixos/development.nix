@@ -19,5 +19,6 @@
     jetbrains.pycharm-community
     code-cursor
     ghostty
+    jetbrains.goland
   ];
 }
