@@ -20,5 +20,7 @@
     code-cursor
     ghostty
     jetbrains.goland
+    bun
+    uv
   ];
 }
