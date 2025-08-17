@@ -5,6 +5,8 @@
 }: {
   nixpkgs.overlays = [
     (self: super: {devenv = pkgs-unstable.devenv;})
+    (self: super: {code-cursor = pkgs-unstable.code-cursor;})
+    (self: super: {jetbrains.goland = pkgs-unstable.jetbrains.goland;})
   ];
 
   environment.systemPackages = with pkgs; [
@@ -16,7 +18,6 @@
     pkg-config
     vscode
     deno
-    jetbrains.pycharm-community
     code-cursor
     ghostty
     jetbrains.goland
