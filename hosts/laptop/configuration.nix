@@ -42,7 +42,7 @@
   boot.binfmt.emulatedSystems = [
   ];
 
-  boot.kernelPackages = pkgs.linuxPackages_6_14;
+  boot.kernelPackages = pkgs.linuxPackages_6_12;
 
   networking.hostName = hostname;
 
