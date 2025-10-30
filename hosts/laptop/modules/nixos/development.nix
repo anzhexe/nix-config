@@ -6,7 +6,6 @@
   nixpkgs.overlays = [
     (self: super: {devenv = pkgs-unstable.devenv;})
     (self: super: {code-cursor = pkgs-unstable.code-cursor;})
-    (self: super: {jetbrains.goland = pkgs-unstable.jetbrains.goland;})
   ];
 
   environment.systemPackages = with pkgs; [
@@ -20,8 +19,9 @@
     deno
     code-cursor
     ghostty
-    jetbrains.goland
+    pkgs-unstable.jetbrains.goland
     bun
     uv
+    pkgs-unstable.jetbrains.pycharm-professional
   ];
 }
