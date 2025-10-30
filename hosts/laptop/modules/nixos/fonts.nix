@@ -33,9 +33,10 @@
     packages = with pkgs; [
       noto-fonts
       noto-fonts-cjk-sans
+      noto-fonts-cjk-serif
       noto-fonts-emoji
-      source-han-sans
       nerd-fonts.fira-code
+      source-han-sans
       source-han-mono
       source-han-serif
       source-han-code-jp
