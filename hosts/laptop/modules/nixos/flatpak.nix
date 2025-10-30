@@ -32,5 +32,6 @@
     "us.zoom.Zoom"
     "org.kde.kdenlive"
     "org.raspberrypi.rpi-imager"
+    "org.onlyoffice.desktopeditors"
   ];
 }
