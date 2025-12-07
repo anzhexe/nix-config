@@ -33,5 +33,6 @@
     "org.kde.kdenlive"
     "org.raspberrypi.rpi-imager"
     "org.onlyoffice.desktopeditors"
+    "org.gnome.Solanum"
   ];
 }
