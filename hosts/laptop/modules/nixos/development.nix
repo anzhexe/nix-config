@@ -15,15 +15,13 @@
     gcc
     clang
     pkg-config
-    vscode
+    pkgs-unstable.vscode
     deno
-    code-cursor
+    pkgs-unstable.code-cursor
     pkgs-unstable.codex
     pkgs-unstable.cursor-cli
     ghostty
-    pkgs-unstable.jetbrains.goland
     bun
     uv
-    pkgs-unstable.jetbrains.pycharm-professional
   ];
 }

@@ -105,11 +105,6 @@
     };
   };
 
-  # List packages installed in system profile.
-  environment.systemPackages = with pkgs; [
-    zerotierone
-  ];
-
   nixpkgs.config.permittedInsecurePackages = [];
 
   programs.gnupg.agent = {
