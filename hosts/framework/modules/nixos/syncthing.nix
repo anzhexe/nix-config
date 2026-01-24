@@ -23,7 +23,6 @@ in {
     key = config.sops.secrets.syncthing_private_key.path;
     group = "users";
     extraFlags = [
-      "--no-default-folder"
     ];
 
     overrideDevices = true;
@@ -43,20 +42,21 @@ in {
       };
 
         devices = {
-          "archive.lan" = {id = cfg.devices.id;};
+          "arar.lan" = {id = cfg.devices.arar;};
+          "mnhr.lan" = {id = cfg.devices.mnhr;};
         };
 
         folders = {
           "Anzh's Obsidian" = {
             id = "mlxix-vvuns";
             path = "/home/${username}/Documents/Obsidian";
-            devices = ["archive.lan"];
+            devices = ["arar.lan" "mnhr.lan"];
           };
 
           "Anzh's Passwords" = {
             id = "o2wks-mb7rz";
             path = "/home/${username}/Documents/Passwords";
-            devices = ["archive.lan"];
+            devices = ["arar.lan" "mnhr.lan"];
           };
         };
     };

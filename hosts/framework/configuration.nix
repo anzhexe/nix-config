@@ -18,7 +18,7 @@
     ./modules/nixos/desktop.nix
     ./modules/nixos/flatpak.nix
     ./modules/nixos/development.nix
-    # ./modules/nixos/syncthing.nix
+    ./modules/nixos/syncthing.nix
   ];
 
   networking.firewall.enable = false;
@@ -70,7 +70,9 @@
     description = "Anzhelina Shevchuk";
     extraGroups = ["networkmanager" "wheel"];
     packages = [];
-    openssh.authorizedKeys.keys = [];
+    openssh.authorizedKeys.keys = [
+    	"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPn0AqbDmJs3xBzTXajqnZVLt6iRp3TJaDXLNjlAkwZK"
+    ];
   };
 
   # <BIOS>
@@ -80,6 +82,7 @@
   # <openssh>
   services.openssh.settings.PermitRootLogin = lib.mkForce "yes";
   users.users.root.openssh.authorizedKeys.keys = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPn0AqbDmJs3xBzTXajqnZVLt6iRp3TJaDXLNjlAkwZK"
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOofyljh8apzd0uqhV/TKpPAyxWaiH52wQwKvKXn1WDn"
   ];
   # </openssh>
