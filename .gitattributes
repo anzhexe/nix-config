@@ -1,1 +1,2 @@
 hosts/laptop/secrets/syncthing.nix filter=git-agecrypt diff=git-agecrypt
+hosts/framework/secrets/syncthing.nix filter=git-agecrypt diff=git-agecrypt

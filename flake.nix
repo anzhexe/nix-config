@@ -2,8 +2,9 @@
   description = "My NixOS config Flake";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-25.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-25.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    nixos-hardware.url = "github:NixOS/nixos-hardware/master";
 
     disko = {
       url = "github:nix-community/disko";
@@ -16,7 +17,7 @@
     };
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-25.05";
+      url = "github:nix-community/home-manager/release-25.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -29,6 +30,7 @@
     self,
     nixpkgs,
     nixpkgs-unstable,
+    nixos-hardware,
     ...
   } @ inputs: let
     system = "x86_64-linux";
@@ -58,6 +60,25 @@
         inputs.disko.nixosModules.disko
         inputs.home-manager.nixosModules.default
         inputs.nix-flatpak.nixosModules.nix-flatpak
+      ];
+    };
+
+    nixosConfigurations.framework = nixpkgs.lib.nixosSystem {
+      specialArgs = {
+        inherit inputs;
+        inherit pkgs-unstable;
+        username = "anzh";
+        hostname = "framework";
+      };
+
+      modules = [
+        ./hosts/framework/configuration.nix
+
+        inputs.sops-nix.nixosModules.sops
+        inputs.disko.nixosModules.disko
+        inputs.home-manager.nixosModules.default
+        inputs.nix-flatpak.nixosModules.nix-flatpak
+        nixos-hardware.nixosModules.framework-amd-ai-300-series
       ];
     };
   };
