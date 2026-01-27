@@ -10,7 +10,8 @@
     ./modules/home/tmux.nix
     ./modules/home/copyq.nix
     ./modules/home/dconf.nix
-    ./modules/home/flameshot.nix
+    # ./modules/home/flameshot.nix
+    ./modules/home/gradia.nix
     ./modules/home/extensions.nix
     ./modules/home/associations.nix
   ];
