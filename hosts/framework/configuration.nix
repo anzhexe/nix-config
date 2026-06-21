@@ -14,6 +14,7 @@
     ../../modules/nixos/base.nix
     ../../modules/nixos/openssh.nix
     ../../modules/nixos/docker.nix
+    ../../modules/nixos/laptop.nix
     # Machine specific modules
     ./modules/nixos/desktop.nix
     ./modules/nixos/flatpak.nix
@@ -71,7 +72,7 @@
     extraGroups = ["networkmanager" "wheel"];
     packages = [];
     openssh.authorizedKeys.keys = [
-    	"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPn0AqbDmJs3xBzTXajqnZVLt6iRp3TJaDXLNjlAkwZK"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPn0AqbDmJs3xBzTXajqnZVLt6iRp3TJaDXLNjlAkwZK"
     ];
   };
 
@@ -88,13 +89,13 @@
   # </openssh>
 
   # <certificates>
-  security.pki.certificateFiles = [
-    (pkgs.fetchurl {
-      url = "https://step-ca.homeworld.lan:8443/roots.pem";
-      hash = "sha256-+EsQqEb+jaLKq4/TOUTEwF/9lwU5mETu4MY4GTN1V+A=";
-      curlOpts = "--insecure";
-    })
-  ];
+  # security.pki.certificateFiles = [
+  #   (pkgs.fetchurl {
+  #     url = "https://step-ca.homeworld.lan:8443/roots.pem";
+  #     hash = "sha256-+EsQqEb+jaLKq4/TOUTEwF/9lwU5mETu4MY4GTN1V+A=";
+  #     curlOpts = "--insecure";
+  #   })
+  # ];
   # </certificates>
 
   # <firewall>
