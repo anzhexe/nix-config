@@ -38,7 +38,7 @@
     };
 
     "org/gnome/desktop/input-sources" = {
-      sources = "[('xkb', 'us'), ('xkb', 'ru')]";
+      sources = "[('xkb', 'us'), ('xkb', 'ru'), ('xkb', 'uk')]";
       per-window = true;
     };
 
@@ -56,7 +56,7 @@
       favorite-apps = [
         "org.gnome.Nautilus.desktop"
         "app.zen_browser.zen.desktop"
-        "com.vscodium.codium"
+        "com.vscodium.codium.desktop"
         "md.obsidian.Obsidian.desktop"
         "com.mitchellh.ghostty.desktop"
         "org.telegram.desktop.desktop"
