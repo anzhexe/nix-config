@@ -28,8 +28,8 @@
   ];
 
   # Enable the GNOME Desktop Environment.
-  services.xserver.displayManager.gdm.enable = true;
-  services.xserver.desktopManager.gnome.enable = true;
+  services.displayManager.gdm.enable = true;
+  services.desktopManager.gnome.enable = true;
 
   # Workaround for GNOME autologin: https://github.com/NixOS/nixpkgs/issues/103746#issuecomment-945091229
   systemd.services."getty@tty1".enable = false;
@@ -43,11 +43,11 @@
 
   # Override some internationalisation properties.
   i18n.defaultLocale = lib.mkForce "en_US.UTF-8";
-  i18n.supportedLocales = lib.mkForce ["en_US.UTF-8/UTF-8" "ru_UA.UTF-8/UTF-8"];
+  i18n.supportedLocales = lib.mkForce ["en_US.UTF-8/UTF-8" "ru_UA.UTF-8/UTF-8" "uk_UA.UTF-8/UTF-8"];
 
   # Set up keyboard layouts
   services.xserver = {
-    xkb.layout = lib.mkForce "us,ru";
+    xkb.layout = lib.mkForce "us,ru,ua";
   };
 
   # Cleanup unused apps

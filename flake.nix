@@ -2,7 +2,7 @@
   description = "My NixOS config Flake";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-25.11";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
 
@@ -17,12 +17,12 @@
     };
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-25.11";
+      url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nix-flatpak = {
-      url = "github:gmodena/nix-flatpak/?ref=v0.6.0";
+      url = "github:gmodena/nix-flatpak/?ref=v0.7.0";
     };
   };
 
@@ -45,23 +45,23 @@
       config.allowUnfree = true;
     };
   in {
-    nixosConfigurations.laptop = nixpkgs.lib.nixosSystem {
-      specialArgs = {
-        inherit inputs;
-        inherit pkgs-unstable;
-        username = "anzh";
-        hostname = "laptop";
-      };
+    # nixosConfigurations.laptop = nixpkgs.lib.nixosSystem {
+    #   specialArgs = {
+    #     inherit inputs;
+    #     inherit pkgs-unstable;
+    #     username = "anzh";
+    #     hostname = "laptop";
+    #   };
 
-      modules = [
-        ./hosts/laptop/configuration.nix
+    #   modules = [
+    #     ./hosts/laptop/configuration.nix
 
-        inputs.sops-nix.nixosModules.sops
-        inputs.disko.nixosModules.disko
-        inputs.home-manager.nixosModules.default
-        inputs.nix-flatpak.nixosModules.nix-flatpak
-      ];
-    };
+    #     inputs.sops-nix.nixosModules.sops
+    #     inputs.disko.nixosModules.disko
+    #     inputs.home-manager.nixosModules.default
+    #     inputs.nix-flatpak.nixosModules.nix-flatpak
+    #   ];
+    # };
 
     nixosConfigurations.framework = nixpkgs.lib.nixosSystem {
       specialArgs = {
