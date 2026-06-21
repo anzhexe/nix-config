@@ -28,10 +28,11 @@
     "org.kde.krita"
     "org.mozilla.firefox"
     "com.github.tchx84.Flatseal"
-    "com.slack.Slack"
     "org.kde.kdenlive"
     "org.raspberrypi.rpi-imager"
     "org.onlyoffice.desktopeditors"
     "org.gnome.Solanum"
+    "com.vscodium.codium"
+    "com.slack.Slack"
   ];
 }

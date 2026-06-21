@@ -56,7 +56,7 @@
       favorite-apps = [
         "org.gnome.Nautilus.desktop"
         "app.zen_browser.zen.desktop"
-        "code.desktop"
+        "com.vscodium.codium"
         "md.obsidian.Obsidian.desktop"
         "com.mitchellh.ghostty.desktop"
         "org.telegram.desktop.desktop"
