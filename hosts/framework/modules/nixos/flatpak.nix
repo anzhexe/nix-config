@@ -33,6 +33,5 @@
     "org.onlyoffice.desktopeditors"
     "org.gnome.Solanum"
     "com.vscodium.codium"
-    "com.slack.Slack"
   ];
 }

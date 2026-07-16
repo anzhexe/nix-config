@@ -19,5 +19,6 @@
     bun
     uv
     azuredatastudio
+    slack
   ];
 }
