@@ -8,58 +8,40 @@
   ...
 }: {
   imports = [
-    # Include the results of the hardware scan.
     ./hardware-configuration.nix
-    # Shared modules
+
+    # Shared system modules
     ../../modules/nixos/base.nix
     ../../modules/nixos/openssh.nix
     ../../modules/nixos/docker.nix
     ../../modules/nixos/laptop.nix
-    # Machine specific modules
+
+    # Framework desktop and services
     ./modules/nixos/desktop.nix
     ./modules/nixos/flatpak.nix
     ./modules/nixos/development.nix
     ./modules/nixos/syncthing.nix
   ];
 
-  networking.firewall.enable = false;
-  networking.nftables.enable = false;
-
-  nixpkgs.overlays = [
-  ];
-
-  programs.nix-ld.libraries = with pkgs; [
-    # Add any missing dynamic libraries for unpackaged programs
-    # here, NOT in environment.systemPackages
-    libGL
-    glibc
-    gcc.cc.lib
-  ];
-
-  # Bootloader.
+  # Boot and firmware
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
-
-  boot.binfmt.emulatedSystems = [
-  ];
-
   boot.kernelPackages = pkgs.linuxPackages_latest;
+  services.fwupd.enable = true;
 
+  # Network and local time
   networking.hostName = hostname;
-
-  # Enable networking
   networking.networkmanager.enable = true;
-
-  # Set your time zone.
+  networking.firewall.enable = false;
+  networking.nftables.enable = false;
   time.timeZone = "Europe/Lisbon";
 
-  # <sops>
+  # Account provisioning
   sops.defaultSopsFormat = "yaml";
   sops.defaultSopsFile = ./secrets/default.yaml;
   sops.age.sshKeyPaths = ["/etc/ssh/ssh_host_ed25519_key" "/home/${username}/.ssh/id_ed25519"];
   sops.secrets."user/password/hashed" = {};
   sops.secrets."user/password/hashed".neededForUsers = true;
-  # </sops>
 
   # Users are immutable and managed by NixOS
   users.mutableUsers = false;
@@ -70,38 +52,36 @@
     isNormalUser = true;
     description = "Anzhelina Shevchuk";
     extraGroups = ["networkmanager" "wheel"];
-    packages = [];
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPn0AqbDmJs3xBzTXajqnZVLt6iRp3TJaDXLNjlAkwZK"
     ];
   };
 
-  # <BIOS>
-  services.fwupd.enable = true;
-  # </BIOS>
-
-  # <openssh>
+  # Remote access
   services.openssh.settings.PermitRootLogin = lib.mkForce "yes";
   users.users.root.openssh.authorizedKeys.keys = [
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPn0AqbDmJs3xBzTXajqnZVLt6iRp3TJaDXLNjlAkwZK"
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOofyljh8apzd0uqhV/TKpPAyxWaiH52wQwKvKXn1WDn"
   ];
-  # </openssh>
 
-  # <certificates>
-  # security.pki.certificateFiles = [
-  #   (pkgs.fetchurl {
-  #     url = "https://step-ca.homeworld.lan:8443/roots.pem";
-  #     hash = "sha256-+EsQqEb+jaLKq4/TOUTEwF/9lwU5mETu4MY4GTN1V+A=";
-  #     curlOpts = "--insecure";
-  #   })
-  # ];
-  # </certificates>
+  # Desktop login and authentication
+  services.displayManager.autoLogin.enable = true;
+  services.displayManager.autoLogin.user = username;
 
-  # <firewall>
-  networking.firewall.allowedTCPPorts = [];
-  # </firewall>
+  programs.gnupg.agent = {
+    enable = true;
+    enableSSHSupport = true;
+    pinentryPackage = pkgs.pinentry-gnome3;
+  };
 
+  # Libraries for unpackaged programs belong here, not in systemPackages.
+  programs.nix-ld.libraries = with pkgs; [
+    libGL
+    glibc
+    gcc.cc.lib
+  ];
+
+  # Home Manager
   home-manager = {
     sharedModules = [
       inputs.sops-nix.homeManagerModules.sops
@@ -113,25 +93,6 @@
     };
   };
 
-  nixpkgs.config.permittedInsecurePackages = [];
-
-  programs.gnupg.agent = {
-    enable = true;
-    enableSSHSupport = true;
-    pinentryPackage = pkgs.pinentry-gnome3;
-  };
-
-  environment.sessionVariables = {};
-
-  # Enable automatic login for the user.
-  services.displayManager.autoLogin.enable = true;
-  services.displayManager.autoLogin.user = username;
-
-  # This value determines the NixOS release from which the default
-  # settings for stateful data, like file locations and database versions
-  # on your system were taken. It‘s perfectly fine and recommended to leave
-  # this value at the release version of the first install of this system.
-  # Before changing this value read the documentation for this option
-  # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
-  system.stateVersion = "25.11"; # Did you read the comment?
+  # Keep the original stateful defaults across release upgrades.
+  system.stateVersion = "25.11";
 }
