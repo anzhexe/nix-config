@@ -8,7 +8,7 @@
     enableCompletion = true;
     autocd = true;
 
-    initExtra = ''
+    initContent = ''
       export TERM=xterm-256color
       eval "$(${pkgs.direnv}/bin/direnv hook zsh)"
     '';

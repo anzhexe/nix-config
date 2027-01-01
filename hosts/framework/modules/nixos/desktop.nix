@@ -25,6 +25,17 @@
 
     # Thumbnailer for videos
     ffmpegthumbnailer
+
+    # Keep the 26.05 commands without replacing the system Bluetooth daemon.
+    (let
+      btp = bluez.overrideAttrs (old: {
+        outputs = old.outputs ++ ["btp"];
+        postInstall = old.postInstall + ''
+          install -Dm755 -t "$btp/bin" client/btpclient/{btpclient,btpclientctl}
+        '';
+      });
+    in btp.btp)
+    (linkFarm "lessecho" {"bin/lessecho" = "${less}/libexec/lessecho";})
   ];
 
   # Enable the GNOME Desktop Environment.

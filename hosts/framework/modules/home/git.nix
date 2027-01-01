@@ -2,7 +2,7 @@
   programs.git = {
     enable = true;
     lfs.enable = true;
-    extraConfig = {
+    settings = {
       init.defaultBranch = "main";
 
       pull = {
@@ -14,7 +14,7 @@
       user.signingkey = "~/.ssh/id_ed25519.pub";
     };
 
-    userName = "Anzhelina Shevchuk";
-    userEmail = "anzhelina.shevchuk@gmail.com";
+    settings.user.name = "Anzhelina Shevchuk";
+    settings.user.email = "anzhelina.shevchuk@gmail.com";
   };
 }
