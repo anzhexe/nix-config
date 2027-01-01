@@ -15,28 +15,8 @@
     ./wayland.nix
   ];
 
-  environment.systemPackages = with pkgs; [
-    # Basic applications
-    mpv
-    keepassxc
-
-    # Theming
-    papirus-icon-theme
-
-    # Thumbnailer for videos
-    ffmpegthumbnailer
-
-    # Keep the 26.05 commands without replacing the system Bluetooth daemon.
-    (let
-      btp = bluez.overrideAttrs (old: {
-        outputs = old.outputs ++ ["btp"];
-        postInstall = old.postInstall + ''
-          install -Dm755 -t "$btp/bin" client/btpclient/{btpclient,btpclientctl}
-        '';
-      });
-    in btp.btp)
-    (linkFarm "lessecho" {"bin/lessecho" = "${less}/libexec/lessecho";})
-  ];
+  # Keep the package list in the same position relative to the imported modules.
+  environment.systemPackages = import ./applications.nix pkgs;
 
   # Enable the GNOME Desktop Environment.
   services.displayManager.gdm.enable = true;
@@ -49,19 +29,12 @@
   # Thumbnailer service.
   services.tumbler.enable = true;
 
-  # Enable touchpad support (enabled default in most desktopManager).
-  # services.xserver.libinput.enable = true;
-
-  # Override some internationalisation properties.
+  # Override the shared locale and XKB defaults for this keyboard.
   i18n.defaultLocale = lib.mkForce "en_US.UTF-8";
   i18n.supportedLocales = lib.mkForce ["en_US.UTF-8/UTF-8" "ru_UA.UTF-8/UTF-8" "uk_UA.UTF-8/UTF-8"];
+  services.xserver.xkb.layout = lib.mkForce "us,ru,ua";
 
-  # Set up keyboard layouts
-  services.xserver = {
-    xkb.layout = lib.mkForce "us,ru,ua";
-  };
-
-  # Cleanup unused apps
+  # Exclude these GNOME defaults.
   environment.gnome.excludePackages = with pkgs; [
     gnome-software
     gnome-system-monitor
